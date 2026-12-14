@@ -38,7 +38,9 @@ const GPU_FILTER_TABS = [
 ];
 
 // 하단 서버 필터 탭
-const SERVER_FILTER_TABS = [{ key: "ALL", labelKey: "server.serverFilter.all" }];
+const SERVER_FILTER_TABS = [
+  { key: "ALL", labelKey: "server.serverFilter.all" },
+];
 
 // 하단 스토리지 필터 탭
 const STORAGE_FILTER_TABS = [
@@ -66,8 +68,15 @@ function GpuAiTab() {
       ? gpuServer
       : gpuServer.filter((item) => item.tag === selectedGpuFilter);
 
-  const { currentPage, totalPages, currentItems, goToPage, goPrev, goNext, resetPage } =
-    usePagination(filteredProducts, 4);
+  const {
+    currentPage,
+    totalPages,
+    currentItems,
+    goToPage,
+    goPrev,
+    goNext,
+    resetPage,
+  } = usePagination(filteredProducts, 4);
 
   const handleDetailClick = (tag) => {
     setSelectedGpuFilter(tag);
@@ -91,19 +100,23 @@ function GpuAiTab() {
         <p className="gpu-subtitle">{t("server.gpuSubtitle")}</p>
       </div>
 
-      <div className="gpu-grid">
+      {/* <div className="gpu-grid">
         {gpuPackages.map((pkg) => (
           <div
             key={pkg.tag}
             className={`gpu-card ${pkg.recommended ? "gpu-card-featured" : ""}`}
           >
-            {pkg.recommended && <span className="gpu-card-badge">{t("server.recommended")}</span>}
+            {pkg.recommended && (
+              <span className="gpu-card-badge">{t("server.recommended")}</span>
+            )}
 
             <span className="gpu-card-tag">{pkg.tag}</span>
             <h3 className="gpu-card-title">{pkg.title}</h3>
             <p className="gpu-card-desc">{pick(pkg.desc, lang)}</p>
 
-            <div className="gpu-spec">{pick(pkg.spec, lang)}</div>
+            {pkg.spec ? (
+              <div className="gpu-spec">{pick(pkg.spec, lang)}</div>
+            ) : null}
 
             <ul className="gpu-features">
               {pkg.features.map((f, idx) => (
@@ -119,17 +132,76 @@ function GpuAiTab() {
               ))}
             </ul>
 
-            <button className="gpu-cta-btn" onClick={() => handleDetailClick(pkg.tag)}>
+            <button
+              className="gpu-cta-btn"
+              onClick={() => handleDetailClick(pkg.tag)}
+            >
+              {t("server.gpuViewBtn")}
+            </button>
+          </div>
+        ))}
+      </div> */}
+      <div className="gpu-grid">
+        {gpuPackages.map((pkg) => (
+          <div
+            key={pkg.tag}
+            className={`gpu-card ${pkg.recommended ? "gpu-card-featured" : ""}`}
+          >
+            {pkg.recommended && (
+              <span className="gpu-card-badge">{t("server.recommended")}</span>
+            )}
+
+            <span className="gpu-card-tag">{pkg.tag}</span>
+            <h3 className="gpu-card-title">{pkg.title}</h3>
+            <p className="gpu-card-desc">{pick(pkg.desc, lang)}</p>
+            <div className="gpu-card-model-row">
+              {pkg.model ? (
+                <span className="gpu-card-model">{pick(pkg.model, lang)}</span>
+              ) : null}
+            </div>
+
+            {/* {pkg.spec ? (
+              <div className="gpu-spec">{pick(pkg.spec, lang)}</div>
+            ) : null} */}
+
+            <ul className="gpu-features">
+              {pkg.features.map((f, idx) => (
+                <li
+                  key={idx}
+                  className={`gpu-feature ${f.included ? "" : "gpu-feature-excluded"}`}
+                >
+                  <span className="gpu-feature-mark">
+                    {f.included ? <i className="fas fa-check"></i> : "―"}
+                  </span>
+                  {pick(f.text, lang)}
+                </li>
+              ))}
+            </ul>
+
+            <button
+              className="gpu-cta-btn"
+              onClick={() => handleDetailClick(pkg.tag)}
+            >
               {t("server.gpuViewBtn")}
             </button>
           </div>
         ))}
       </div>
-      <hr className="gpu-divider" style={{ margin: "60px 0 40px", border: "0", borderTop: "1px solid #eee" }} />
+      <hr
+        className="gpu-divider"
+        style={{
+          margin: "60px 0 40px",
+          border: "0",
+          borderTop: "1px solid #eee",
+        }}
+      />
       {/* 2. 하단 서버 상품 목록 영역 */}
       <div className="gpu-product-section" ref={listRef}>
         <div className="filter-header" style={{ marginBottom: "20px" }}>
-          <div className="gpu-filter-tabs" style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
+          <div
+            className="gpu-filter-tabs"
+            style={{ display: "flex", gap: "10px", marginBottom: "20px" }}
+          >
             {GPU_FILTER_TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -147,7 +219,10 @@ function GpuAiTab() {
             </p>
           </div>
 
-          <div className="product-count" style={{ fontSize: "14px", color: "#666" }}>
+          <div
+            className="product-count"
+            style={{ fontSize: "14px", color: "#666" }}
+          >
             {t("server.totalProducts", { count: filteredProducts.length })}
           </div>
         </div>
@@ -160,7 +235,11 @@ function GpuAiTab() {
               return (
                 <div key={prod.id} className="product-card">
                   <div className="product-info-group">
-                    <img src={prod.image} alt={prod.name} className="product-img" />
+                    <img
+                      src={prod.image}
+                      alt={prod.name}
+                      className="product-img"
+                    />
                     <div className="product-details">
                       <h4 className="product-name">{prod.name}</h4>
                       <p className="product-specs">
@@ -175,10 +254,15 @@ function GpuAiTab() {
                     </div>
                   </div>
                   <div className="product-action-group">
-                    <div className="product-price">{pick(prod.price, lang)}</div>
+                    <div className="product-price">
+                      {pick(prod.price, lang)}
+                    </div>
                     <Link
                       to="/contact-section"
-                      state={{ initialSolutionId: "SERVER", productName: prod.name }}
+                      state={{
+                        initialSolutionId: "SERVER",
+                        productName: prod.name,
+                      }}
                       className="quote-btn finder-result-cta"
                     >
                       {t("server.quoteBtn")}
@@ -219,8 +303,15 @@ export function ServerTab() {
       ? SERVER_PRODUCTS
       : SERVER_PRODUCTS.filter((item) => item.tag === selectedFilter);
 
-  const { currentPage, totalPages, currentItems, goToPage, goPrev, goNext, resetPage } =
-    usePagination(filteredProducts, 4);
+  const {
+    currentPage,
+    totalPages,
+    currentItems,
+    goToPage,
+    goPrev,
+    goNext,
+    resetPage,
+  } = usePagination(filteredProducts, 4);
 
   const handleFilterChange = (key) => {
     setSelectedFilter(key);
@@ -234,7 +325,8 @@ export function ServerTab() {
         <div className="gpu-header">
           <span className="gpu-eyebrow">SELECTION GUIDE</span>
           <h2 className="gpu-title">
-            {t("server.guideTitle1")} <span className="highlight">{t("server.guideTitle2")}</span>
+            {t("server.guideTitle1")}{" "}
+            <span className="highlight">{t("server.guideTitle2")}</span>
           </h2>
           <p className="gpu-subtitle">{t("server.guideSubtitle")}</p>
         </div>
@@ -260,7 +352,11 @@ export function ServerTab() {
           <table className="guide-table">
             <thead>
               <tr>
-                <th>{guideTab === "scale" ? t("server.colScale") : t("server.colSolution")}</th>
+                <th>
+                  {guideTab === "scale"
+                    ? t("server.colScale")
+                    : t("server.colSolution")}
+                </th>
                 <th>{t("server.colServer")}</th>
                 <th>{t("server.colDesc")}</th>
               </tr>
@@ -290,7 +386,14 @@ export function ServerTab() {
 
       <ServerFinder />
 
-      <hr className="gpu-divider" style={{ margin: "60px 0 40px", border: "0", borderTop: "1px solid #eee" }} />
+      <hr
+        className="gpu-divider"
+        style={{
+          margin: "60px 0 40px",
+          border: "0",
+          borderTop: "1px solid #eee",
+        }}
+      />
 
       {/* 하단 서버 상품 견적 목록 영역 */}
       <div className="gpu-product-section" ref={listRef}>
@@ -320,7 +423,11 @@ export function ServerTab() {
               return (
                 <div key={prod.id} className="product-card">
                   <div className="product-info-group">
-                    <img src={prod.image} alt={prod.name} className="product-img" />
+                    <img
+                      src={prod.image}
+                      alt={prod.name}
+                      className="product-img"
+                    />
                     <div className="product-details">
                       <h4 className="product-name">{prod.name}</h4>
                       <p className="product-specs">
@@ -337,13 +444,22 @@ export function ServerTab() {
                   <div className="product-action-group">
                     <div className="product-price">
                       {pick(prod.price, lang)}{" "}
-                      <span style={{ fontSize: "12px", color: "#888", fontWeight: "normal" }}>
+                      <span
+                        style={{
+                          fontSize: "12px",
+                          color: "#888",
+                          fontWeight: "normal",
+                        }}
+                      >
                         {t("server.vatNote")}
                       </span>
                     </div>
                     <Link
                       to="/contact-section"
-                      state={{ initialSolutionId: "SERVER", productName: prod.name }}
+                      state={{
+                        initialSolutionId: "SERVER",
+                        productName: prod.name,
+                      }}
                       className="quote-btn finder-result-cta"
                     >
                       {t("server.quoteBtn")}
@@ -377,10 +493,19 @@ export function StorageTab() {
   const [selectedFilter, setSelectedFilter] = useState("SYN");
   const listRef = useRef(null);
 
-  const filteredProducts = STORAGE_PRODUCTS.filter((item) => item.tag === selectedFilter);
+  const filteredProducts = STORAGE_PRODUCTS.filter(
+    (item) => item.tag === selectedFilter,
+  );
 
-  const { currentPage, totalPages, currentItems, goToPage, goPrev, goNext, resetPage } =
-    usePagination(filteredProducts, 4);
+  const {
+    currentPage,
+    totalPages,
+    currentItems,
+    goToPage,
+    goPrev,
+    goNext,
+    resetPage,
+  } = usePagination(filteredProducts, 4);
 
   const handleFilterChange = (key) => {
     setSelectedFilter(key);
@@ -391,12 +516,22 @@ export function StorageTab() {
     <div className="gpu-section">
       <StorageGuide />
 
-      <hr className="gpu-divider" style={{ margin: "60px 0 40px", border: "0", borderTop: "1px solid #eee" }} />
+      <hr
+        className="gpu-divider"
+        style={{
+          margin: "60px 0 40px",
+          border: "0",
+          borderTop: "1px solid #eee",
+        }}
+      />
 
       {/* 하단 스토리지 상품 목록 영역 */}
       <div className="gpu-product-section" ref={listRef}>
         <div className="filter-header" style={{ marginBottom: "20px" }}>
-          <div className="gpu-filter-tabs" style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
+          <div
+            className="gpu-filter-tabs"
+            style={{ display: "flex", gap: "10px", marginBottom: "20px" }}
+          >
             {STORAGE_FILTER_TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -414,7 +549,10 @@ export function StorageTab() {
               {t("server.storageNote3")}
             </p>
           </div>
-          <div className="product-count" style={{ fontSize: "14px", color: "#666" }}>
+          <div
+            className="product-count"
+            style={{ fontSize: "14px", color: "#666" }}
+          >
             {t("server.totalProducts", { count: filteredProducts.length })}
           </div>
         </div>
@@ -427,7 +565,11 @@ export function StorageTab() {
               return (
                 <div key={prod.id} className="product-card">
                   <div className="product-info-group">
-                    <img src={prod.image} alt={prod.name} className="product-img" />
+                    <img
+                      src={prod.image}
+                      alt={prod.name}
+                      className="product-img"
+                    />
                     <div className="product-details">
                       <h4 className="product-name">{pick(prod.name, lang)}</h4>
                       <p className="product-specs">
@@ -442,10 +584,15 @@ export function StorageTab() {
                     </div>
                   </div>
                   <div className="product-action-group">
-                    <div className="product-price">{pick(prod.price, lang)}</div>
+                    <div className="product-price">
+                      {pick(prod.price, lang)}
+                    </div>
                     <Link
                       to="/contact-section"
-                      state={{ initialSolutionId: "SERVER", productName: pick(prod.name, lang) }}
+                      state={{
+                        initialSolutionId: "SERVER",
+                        productName: pick(prod.name, lang),
+                      }}
                       className="quote-btn finder-result-cta"
                     >
                       {t("server.quoteBtn")}
@@ -479,10 +626,19 @@ export function EtcTab() {
   const [selectedFilter, setSelectedFilter] = useState("RACK");
   const listRef = useRef(null);
 
-  const filteredProducts = ETC_PRODUCTS.filter((item) => item.tag === selectedFilter);
+  const filteredProducts = ETC_PRODUCTS.filter(
+    (item) => item.tag === selectedFilter,
+  );
 
-  const { currentPage, totalPages, currentItems, goToPage, goPrev, goNext, resetPage } =
-    usePagination(filteredProducts, 4);
+  const {
+    currentPage,
+    totalPages,
+    currentItems,
+    goToPage,
+    goPrev,
+    goNext,
+    resetPage,
+  } = usePagination(filteredProducts, 4);
 
   const handleFilterChange = (key) => {
     setSelectedFilter(key);
@@ -494,7 +650,10 @@ export function EtcTab() {
       {/* 하단 기타 상품 목록 영역 */}
       <div className="gpu-product-section" ref={listRef}>
         <div className="filter-header" style={{ marginBottom: "20px" }}>
-          <div className="gpu-filter-tabs" style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
+          <div
+            className="gpu-filter-tabs"
+            style={{ display: "flex", gap: "10px", marginBottom: "20px" }}
+          >
             {ETC_FILTER_TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -505,7 +664,10 @@ export function EtcTab() {
               </button>
             ))}
           </div>
-          <div className="product-count" style={{ fontSize: "14px", color: "#666" }}>
+          <div
+            className="product-count"
+            style={{ fontSize: "14px", color: "#666" }}
+          >
             {t("server.totalProducts", { count: filteredProducts.length })}
           </div>
         </div>
@@ -537,7 +699,9 @@ export function EtcTab() {
                     </div>
                   </div>
                   <div className="product-action-group">
-                    <div className="product-price">{pick(prod.price, lang)}</div>
+                    <div className="product-price">
+                      {pick(prod.price, lang)}
+                    </div>
                     <Link
                       to="/contact-section"
                       state={{ initialSolutionId: "SERVER", productName: name }}

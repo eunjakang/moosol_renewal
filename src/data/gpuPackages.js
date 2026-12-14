@@ -73,6 +73,7 @@ export const gpuPackages = [
       zh: "L40S / A5000 / A4000",
       ja: "L40S / A5000 / A4000",
     },
+    model: null,
     recommended: false,
     features: [
       {
@@ -137,6 +138,7 @@ export const gpuPackages = [
       zh: "A100 / L40S / A6000",
       ja: "A100 / L40S / A6000",
     },
+    model: { ko: "A6000", en: "A6000", zh: "A6000", ja: "A6000" },
     recommended: false,
     features: [
       {
@@ -201,6 +203,12 @@ export const gpuPackages = [
       zh: "H100 / A100 / H200",
       ja: "H100 / A100 / H200",
     },
+    model: {
+      ko: "H200",
+      en: "H200",
+      zh: "H200",
+      ja: "H200",
+    },
     recommended: true,
     features: [
       {
@@ -264,6 +272,12 @@ export const gpuPackages = [
       en: "H100 / B200 / Custom Configuration",
       zh: "H100 / B200 / 定制配置",
       ja: "H100 / B200 / カスタム構成",
+    },
+    model: {
+      ko: "B200 / 맞춤 구성",
+      en: "B200 / Custom Configuration",
+      zh: "B200 / 定制配置",
+      ja: "B200 / カスタム構成",
     },
     recommended: false,
     features: [
